@@ -1,0 +1,28 @@
+version: '3.8'
+
+# 生产环境配置
+# 使用方式: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  app:
+    # 生产环境使用外部服务，不启动本地数据库
+    environment:
+      - CONSUL_ADDRESS=47.113.220.106:8500
+      - DATABASE_HOST=47.113.220.106
+      - DATABASE_PORT=5432
+      - DATABASE_USER=jidi
+      - DATABASE_PASSWORD=jidi_123
+      - DATABASE_DBNAME=jidi
+      - REDIS_HOST=47.113.220.106
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=redis_hpWhpZ
+    # 生产环境不依赖本地服务
+    depends_on: []
+    # 生产环境可以移除健康检查或使用更严格的配置
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
